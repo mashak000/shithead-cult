@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import Button from './Button';
 
 type ModalProps = {
   open: boolean;

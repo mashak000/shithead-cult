@@ -9,6 +9,9 @@ import DevLogin from './pages/DevLogin';
 import ProtectedRoute from './auth/ProtectedRoute';
 import Home from './pages/Home';
 import AppLayout from './layouts/AppLayout';
+import Profile from './pages/Profile';
+import Ranking from './pages/Ranking';
+import HouseRules from './pages/HouseRules';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -21,6 +24,9 @@ createRoot(document.getElementById('root')!).render(
             <Route element={<AppLayout />}>
               <Route path="" element={<Home />} />
               <Route path="/chart" element={<Chart />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/ranking" element={<Ranking />} />
+              <Route path="/house-rules" element={<HouseRules />} />
             </Route>
           </Route>
         </Routes>
