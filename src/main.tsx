@@ -12,24 +12,28 @@ import AppLayout from './layouts/AppLayout';
 import Profile from './pages/Profile';
 import Ranking from './pages/Ranking';
 import HouseRules from './pages/HouseRules';
+import { Provider } from 'react-redux';
+import { store } from './app/store';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route path="/login" element={<DevLogin />} />
+        <Provider store={store}>
+          <Routes>
+            <Route path="/login" element={<DevLogin />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
-              <Route path="" element={<Home />} />
-              <Route path="/chart" element={<Chart />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/ranking" element={<Ranking />} />
-              <Route path="/house-rules" element={<HouseRules />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppLayout />}>
+                <Route path="" element={<Home />} />
+                <Route path="/chart" element={<Chart />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/ranking" element={<Ranking />} />
+                <Route path="/house-rules" element={<HouseRules />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
+          </Routes>
+        </Provider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
